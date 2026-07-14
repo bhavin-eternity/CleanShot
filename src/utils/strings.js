@@ -47,6 +47,15 @@ export const strings = {
   cameraFocal: "Focal Length",
   unknownValue: "Not specified",
   
+  // Telegram download workarounds
+  tmaDownloadTitle: "Save Clean Photo",
+  tmaZipDownloadTitle: "Save Photos ZIP",
+  tmaDownloadInstructions: "Telegram blocks direct downloads. Tap 'Share / Save' below, or long-press the image to save it to your photo gallery.",
+  tmaZipDownloadInstructions: "Telegram blocks direct downloads. Tap 'Share / Save' below to save the ZIP file to your device or send it directly to a chat.",
+  shareAction: "Share / Save",
+  closeAction: "Close",
+  shareUnsupported: "Your device or Telegram client does not support direct sharing in the WebApp. Please open CleanShot in a regular browser (Chrome or Safari) to download files.",
+  
   // Explainer Section
   whyTitle: "Why does this matter?",
   whyIntro: "Every time you take a photo, your phone embeds invisible data (called EXIF) directly into the file. When you share these photos online, anyone can download them and read this data.",

@@ -7,10 +7,14 @@ import InfoSection from './components/InfoSection';
 import Footer from './components/Footer';
 import { parseMetadata } from './utils/metadataParser';
 import { isHeic, convertHeicToJpeg, stripMetadata } from './utils/imageStripper';
+import ShareModal from './components/ShareModal';
+
 
 export default function App() {
   const [files, setFiles] = useState([]);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [shareFile, setShareFile] = useState(null);
+
 
   // Initialize Telegram WebApp SDK properties on mount
   useEffect(() => {
@@ -131,7 +135,20 @@ export default function App() {
     if (!item || !item.cleanedBlob) return;
     
     const cleanName = getCleanFilename(item.file.name);
-    downloadBlob(item.cleanedBlob, cleanName);
+    
+    // Detect Telegram Mini App environment
+    const tg = window.Telegram?.WebApp;
+    const isTelegram = !!(tg && (tg.initData || tg.platform !== 'unknown'));
+    
+    if (isTelegram) {
+      setShareFile({
+        blob: item.cleanedBlob,
+        filename: cleanName,
+        isZip: false
+      });
+    } else {
+      downloadBlob(item.cleanedBlob, cleanName);
+    }
   };
 
   const handleDownloadAllZip = async () => {
@@ -161,7 +178,20 @@ export default function App() {
       });
 
       const zipBlob = await zip.generateAsync({ type: 'blob' });
-      downloadBlob(zipBlob, 'cleanshot_photos.zip');
+      
+      // Detect Telegram Mini App environment
+      const tg = window.Telegram?.WebApp;
+      const isTelegram = !!(tg && (tg.initData || tg.platform !== 'unknown'));
+
+      if (isTelegram) {
+        setShareFile({
+          blob: zipBlob,
+          filename: 'cleanshot_photos.zip',
+          isZip: true
+        });
+      } else {
+        downloadBlob(zipBlob, 'cleanshot_photos.zip');
+      }
     } catch (e) {
       console.error("ZIP bundling failed:", e);
       alert("Failed to bundle photos into ZIP. Please download files individually.");
@@ -215,6 +245,16 @@ export default function App() {
         {/* Footer Area */}
         <Footer />
       </div>
+
+      {/* Telegram Share / Save Workaround Modal */}
+      {shareFile && (
+        <ShareModal
+          blob={shareFile.blob}
+          filename={shareFile.filename}
+          isZip={shareFile.isZip}
+          onClose={() => setShareFile(null)}
+        />
+      )}
     </div>
   );
 }
