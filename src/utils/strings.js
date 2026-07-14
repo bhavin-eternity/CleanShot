@@ -84,5 +84,5 @@ export const socialLinks = {
   twitter: "https://x.com/bhavin_eternity",
   instagram: "https://instagram.com/placeholder",
   youtube: "https://youtube.com/placeholder",
-  github: "https://github.com/placeholder"
+  github: "https://github.com/bhavin-eternity/CleanShot"
 };
